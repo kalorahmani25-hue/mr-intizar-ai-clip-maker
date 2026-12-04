@@ -3,6 +3,15 @@ services:
     name: mr-intizar-ai-clip-maker
     runtime: docker
     plan: starter
+    healthCheckPath: /api/health
+    disk:
+      name: clip-data
+      mountPath: /app/data
+      sizeGB: 10
     envVars:
-      - key: OPENAI_API_KEY
-        sync: false
+      - key: APP_ADMIN_TOKEN
+        generateValue: true
+      - key: FERNET_KEY
+        generateValue: true
+      - key: DATA_DIR
+        value: /app/data

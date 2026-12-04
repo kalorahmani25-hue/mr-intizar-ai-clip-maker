@@ -1,55 +1,33 @@
-# Mr Intizar AI Clip Maker
+# Mr Intizar AI Clip Maker — Backend starter
 
-A responsive web app that accepts a YouTube URL, transcribes spoken audio, asks an AI model to select strong moments, and renders vertical MP4 clips with English captions.
+## Important architecture
+- FastAPI backend, yt-dlp download, FFmpeg vertical render, Whisper transcription.
+- OpenAI Whisper is currently required for speech transcription.
+- Clip-moment selection supports OpenAI, DeepSeek, Mistral, Gemini, Anthropic, and custom OpenAI-compatible chat APIs.
+- Provider keys are encrypted in SQLite using `FERNET_KEY`. Never expose keys in frontend source or GitHub.
+- API-key management is protected by `APP_ADMIN_TOKEN`.
 
-## What it does
-- YouTube URL input
-- 20-second, 30-second, or both durations
-- AI-selected moments based on transcript context
-- 9:16 vertical crop, 1080p or 720p
-- English captions burned into each MP4
-- Preview and individual MP4 downloads
-- No fixed daily clip quota in the app; actual throughput is limited by hosting resources, source length and API usage. The AI selection currently returns up to 30 distinct moments per source video.
+## Required server environment variables
+- `APP_ADMIN_TOKEN`: long private random token used in the app's API Settings.
+- `FERNET_KEY`: stable Fernet key. Generate with `python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"`.
+- `DATA_DIR=/app/data`
 
-## Important requirements
-This is a real web-app project, not a static Netlify-only site. Video downloading, transcription and FFmpeg rendering require a backend server. A static Netlify upload alone cannot run this processing pipeline.
+Set these as private environment variables on your hosting provider. Keep persistent disk mounted at `/app/data`; otherwise saved API keys and outputs can be lost on redeploy. Do not commit secrets to GitHub.
 
-You need:
-- An OpenAI API key (for transcription and AI highlight selection)
-- A Docker-capable host (Render, Railway, Fly.io, or your own server) with persistent disk recommended
-- FFmpeg (included in the supplied Docker image)
+## Deploy
+This project uses Docker and needs FFmpeg plus a persistent disk. It is not a GitHub Pages-only project. Deploy the repository using a Docker-capable host and configure the environment variables above. Hosting may cost money; check current pricing before creating a service.
 
-## Deploy on Render (recommended)
-1. Create a GitHub repository and upload the contents of this folder.
-2. In Render, choose **New + → Blueprint** and connect the repository.
-3. Render detects `render.yaml` and the Dockerfile.
-4. Add `OPENAI_API_KEY` in the service environment settings. Keep this key private; never put it in browser code.
-5. Deploy. Open the service URL after it becomes healthy.
-
-For a production service, attach a persistent disk mounted at `/app/work` so generated clips survive restarts. Set an appropriate disk size for your usage. Consider upgrading the instance for longer videos and concurrent jobs.
-
-## Run locally
-Install Docker, then from this folder:
-
-```bash
-docker build -t mr-intizar-clip-maker .
-docker run --rm -p 8000:8000 -e OPENAI_API_KEY=YOUR_KEY -v clip-work:/app/work mr-intizar-clip-maker
-```
-
-Open http://localhost:8000
-
-## Usage
-1. Paste a YouTube video URL.
-2. Choose 20s, 30s, or both.
-3. Choose 1080p or 720p.
-4. Start analysis and wait for rendering.
-5. Preview and download the generated MP4 clips.
+## First setup
+1. Deploy backend.
+2. Open the deployed app and enter `APP_ADMIN_TOKEN` in API Settings.
+3. Save an OpenAI API key (required for Whisper transcription).
+4. Save a clip-selection provider key and select it in the Create Clips section.
+5. Test provider connection, then try a short video you own or have permission to use.
 
 ## Notes and limitations
-- Use only videos you own or have permission to download and edit. Follow YouTube's Terms and applicable copyright law. The app cannot bypass private videos, DRM, age restrictions, or access controls.
-- Some videos may not be downloadable due to platform restrictions, regional limits, format changes, or uploader settings.
-- The first version finds highlights from spoken audio. It does not yet perform visual scene understanding, speaker/face tracking, emoji effects, animated word-by-word captions, or auto-upload to YouTube.
-- Center-cropping can cut off subjects near the edges. Face-aware reframing can be added in a later version.
-- AI chooses up to 30 non-overlapping clips per source video, based on the available transcript and selected durations. “Unlimited” use is not technically guaranteed: processing capacity and API/hosting costs still apply.
-- Transcription and AI selection incur OpenAI API charges. Hosting may also cost money. Review current provider pricing before deployment.
-- This project stores jobs in process memory and is intended as an MVP. For production use, add a persistent job queue, authentication, rate limits, cleanup policy, and monitoring.
+- Use only videos you own or are authorized to process, and comply with YouTube terms and applicable law.
+- YouTube source availability and yt-dlp compatibility can change.
+- This starter does not provide user accounts, per-user quotas, billing, or a production-grade multi-tenant key vault.
+- Protect the admin token. Anyone who has it can manage server API keys.
+- API charges and hosting charges are separate from ChatGPT subscriptions.
+- The current quality selector is UI-ready; render pipeline outputs 1080x1920 for all jobs. Quality selection should be extended before production use.
