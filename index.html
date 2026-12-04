@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101a1b">
+<title>Mr Intizar AI Clip Maker</title>
+<style>
+:root{--bg:#0d1516;--panel:#152222;--panel2:#1b2c2b;--gold:#d8bb7b;--gold2:#f1dfb6;--ink:#f7f4ed;--muted:#aab8b2;--line:#344744;--green:#87c6a2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 10% 0%,#273a32 0,transparent 35%),var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+.wrap{max-width:980px;margin:auto;padding:30px 18px 60px}.brand{display:flex;align-items:center;gap:12px;margin-bottom:32px}.mark{width:44px;height:44px;border-radius:14px;background:linear-gradient(145deg,#f0dba9,#987b43);display:grid;place-items:center;color:#17201c;font-size:22px;font-weight:900}.brand b{display:block;font-size:16px;letter-spacing:.04em}.brand small{color:var(--muted);font-size:11px;letter-spacing:.15em;text-transform:uppercase}
+.hero{text-align:center;margin:26px auto 30px;max-width:680px}.eyebrow{color:var(--gold);font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:800}.hero h1{font:500 clamp(34px,7vw,54px)/1.06 Georgia,serif;margin:13px 0}.hero h1 span{color:var(--gold2)}.hero p{color:var(--muted);max-width:540px;margin:0 auto}
+.panel{background:linear-gradient(145deg,#1a2a29,#121e1f);border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,30px);box-shadow:0 24px 70px #0005}.field-label{font-size:12px;font-weight:750;color:#e7e2d5;display:block;margin:0 0 9px}.urlrow{display:flex;gap:10px}.urlrow input{flex:1;min-width:0}.input,select{width:100%;background:#0e1919;border:1px solid #40534e;color:var(--ink);border-radius:13px;padding:15px 14px;font:inherit;outline:none}.input:focus,select:focus{border-color:var(--gold)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}.field{min-width:0}.hint{font-size:11px;color:var(--muted);margin-top:7px}.seg{display:flex;gap:8px}.seg label{flex:1}.seg input{position:absolute;opacity:0}.seg span{display:block;text-align:center;padding:11px;border:1px solid #40534e;border-radius:12px;color:var(--muted);cursor:pointer}.seg input:checked+span{border-color:var(--gold);background:#d8bb7b18;color:var(--gold2)}.primary{border:0;border-radius:13px;padding:14px 19px;background:linear-gradient(135deg,#ecd8a8,#c7a45f);color:#1b211c;font-weight:850;font-size:14px;cursor:pointer;white-space:nowrap;box-shadow:0 8px 24px #c7a45f22}.primary:disabled{opacity:.55;cursor:wait}.start{width:100%;margin-top:22px}.notice{margin-top:17px;padding:12px 14px;border:1px solid #6d5b36;border-radius:12px;background:#d8bb7b0c;color:#d7c9a6;font-size:12px}
+.status{display:none;margin-top:20px;border:1px solid var(--line);border-radius:18px;padding:18px;background:#0f1a1a}.status.show{display:block}.statushead{display:flex;justify-content:space-between;gap:10px;align-items:center}.statushead strong{font-size:14px}.pill{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:var(--gold);border:1px solid #806d43;border-radius:99px;padding:4px 8px}.bar{height:6px;background:#293a36;border-radius:9px;overflow:hidden;margin:14px 0}.bar i{display:block;width:8%;height:100%;background:linear-gradient(90deg,#c19c55,#f1dfb6);transition:width .5s}.status p{color:var(--muted);font-size:12px;margin:0}.results{margin-top:26px;display:none}.results.show{display:block}.results h2{font:500 27px Georgia,serif}.clips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.clip{border:1px solid var(--line);background:#152221;border-radius:17px;overflow:hidden}.clip video{width:100%;aspect-ratio:9/16;object-fit:contain;background:#050909;display:block;max-height:390px}.clipinfo{padding:13px}.clipinfo b{font-size:13px}.clipinfo p{font-size:11px;color:var(--muted);margin:5px 0 11px}.download{display:inline-block;color:var(--gold2);font-size:12px;font-weight:750;text-decoration:none;border-bottom:1px solid #8c7748;padding-bottom:2px}.error{color:#ffb4a9!important}.foot{color:#73827b;text-align:center;font-size:11px;margin-top:25px}
+@media(max-width:650px){.urlrow{flex-direction:column}.urlrow .primary{width:100%}.grid{grid-template-columns:1fr}.wrap{padding-top:22px}.hero{margin-top:18px}.panel{border-radius:19px}}
+</style>
+</head>
+<body><div class="wrap">
+<header class="brand"><div class="mark">✂</div><div><b>MR INTIZAR</b><small>AI Clip Maker</small></div></header>
+<section class="hero"><div class="eyebrow">Long-form to short-form, intelligently</div><h1>Find the <span>moments</span><br>worth watching.</h1><p>Paste a video link. AI reviews the spoken content, finds engaging moments and creates vertical Shorts with English captions.</p></section>
+<section class="panel">
+<label class="field-label" for="url">YouTube video URL</label>
+<div class="urlrow"><input class="input" id="url" type="url" placeholder="https://www.youtube.com/watch?v=..." autocomplete="url"><button class="primary" id="start">Find best clips ↗</button></div>
+<div class="grid">
+<div class="field"><span class="field-label">Clip duration</span><div class="seg">
+<label><input type="radio" name="duration" value="20"><span>20 seconds</span></label>
+<label><input type="radio" name="duration" value="30" checked><span>30 seconds</span></label>
+<label><input type="radio" name="duration" value="both"><span>Both</span></label>
+</div><div class="hint">Choose one length or generate both versions.</div></div>
+<div class="field"><label class="field-label" for="quality">Output quality</label><select id="quality"><option value="1080">1080p · Full HD (9:16)</option><option value="720">720p · HD (9:16)</option></select><div class="hint">Vertical 1080 × 1920 export, with English captions.</div></div>
+</div>
+<div class="notice">Use videos you own or have permission to edit. Processing time and clip count depend on video length, server capacity and the quality of the source.</div>
+<button class="primary start" id="start2">✦ Analyze video & create clips</button>
+<div class="status" id="status"><div class="statushead"><strong id="statusTitle">Preparing your video…</strong><span class="pill" id="state">Queued</span></div><div class="bar"><i id="bar"></i></div><p id="statusText">Connecting to the clipping engine.</p></div>
+</section>
+<section class="results" id="results"><h2>Your clips</h2><p id="resultSummary" class="hint"></p><div class="clips" id="clips"></div></section>
+<p class="foot">MR INTIZAR AI CLIP MAKER · English captions · 9:16 vertical</p>
+</div>
+<script>
+const $=id=>document.getElementById(id);let poller=null;
+function selectedDuration(){return document.querySelector('input[name="duration"]:checked').value}
+async function begin(){
+ const url=$('url').value.trim();if(!url){$('url').focus();alert('Please paste a YouTube video URL.');return}
+ if(!/^https?:\/\/(www\.)?(youtube\.com|youtu\.be)\//i.test(url)){alert('Please enter a valid YouTube video URL.');return}
+ $('start').disabled=$('start2').disabled=true;$('status').classList.add('show');$('results').classList.remove('show');$('clips').innerHTML='';$('bar').style.width='8%';$('state').textContent='Starting';$('statusTitle').textContent='Preparing your video…';$('statusText').textContent='Sending your video to the AI clipping engine.';
+ try{
+  const r=await fetch('/api/jobs',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url,duration:selectedDuration(),quality:$('quality').value})});
+  const d=await r.json();if(!r.ok)throw new Error(d.detail||'Could not start the job.');
+  watch(d.job_id);
+ }catch(e){showError(e.message)}
+}
+function watch(id){
+ if(poller)clearInterval(poller);
+ poller=setInterval(async()=>{try{
+  const r=await fetch('/api/jobs/'+id);const d=await r.json();if(!r.ok)throw new Error(d.detail||'Status check failed.');
+  $('state').textContent=d.status;$('statusTitle').textContent=d.status==='completed'?'Your clips are ready':d.status==='failed'?'Could not finish processing':'Creating your best moments…';
+  $('statusText').textContent=d.message||'Working…';$('bar').style.width=(d.progress||10)+'%';
+  if(d.status==='completed'){clearInterval(poller);$('start').disabled=$('start2').disabled=false;render(d.clips||[])}
+  if(d.status==='failed'){clearInterval(poller);$('start').disabled=$('start2').disabled=false;$('statusText').classList.add('error')}
+ }catch(e){clearInterval(poller);showError(e.message)}},2500);
+}
+function render(clips){
+ $('results').classList.add('show');$('resultSummary').textContent=clips.length+' clip file(s) generated. Download each MP4 below.';
+ $('clips').innerHTML=clips.map((c,i)=>`<article class="clip"><video controls playsinline preload="metadata" src="${c.url}"></video><div class="clipinfo"><b>${escapeHtml(c.title||'Highlight '+(i+1))}</b><p>${c.duration}s · ${escapeHtml(c.reason||'AI-selected highlight')}</p><a class="download" href="${c.url}" download>Download MP4 ↓</a></div></article>`).join('');
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showError(msg){$('state').textContent='Error';$('statusTitle').textContent='Setup or processing issue';$('statusText').textContent=msg;$('statusText').classList.add('error');$('start').disabled=$('start2').disabled=false}
+$('start').addEventListener('click',begin);$('start2').addEventListener('click',begin);
+</script></body></html>
