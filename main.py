@@ -164,7 +164,8 @@ def process_job(job_id, data):
                 ms=int(max(0,t)*1000); h=ms//3600000; m=(ms%3600000)//60000; sec=(ms%60000)//1000; milli=ms%1000
                 return f"{h:02}:{m:02}:{sec:02},{milli:03}"
             caption_file.write_text(f"1\n{stamp(0)} --> {stamp(end-start)}\n{caption}\n",encoding="utf-8")
-            vf=f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,subtitles={str(caption_file).replace(':','\\\\:')}"
+            sub_path=str(caption_file).replace(':','\\\\:')
+            vf=f"scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,subtitles={sub_path}"
             run(["ffmpeg","-y","-ss",str(start),"-i",str(source),"-t",str(seconds),
                  "-vf",vf,"-c:v","libx264","-preset","veryfast","-crf","23",
                  "-c:a","aac","-b:a","128k","-movflags","+faststart",str(out)])
